@@ -207,13 +207,10 @@ export const deleteSupplier: RequestHandler<
                 message: "Proveedor no encontrado"
             });
         }
-        await prisma.supplier.update({
+        await prisma.supplier.delete({
             where: {
                 document: idSupplier
             },
-            data: {
-                status: "Inactive"
-            }
         });
 
         return res.status(200).json({
